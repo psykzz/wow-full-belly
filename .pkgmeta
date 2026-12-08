@@ -1,0 +1,11 @@
+package-as: FullBelly
+
+enable-nolib-creation: no
+
+ignore:
+  - .github
+  - .gitignore
+  - .luacheckrc
+  - README.md
+
+license-output: LICENSE.txt
