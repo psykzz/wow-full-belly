@@ -457,6 +457,14 @@ function UI:Refresh()
         return
     end
 
+    if (InCombatLockdown and InCombatLockdown()) or (UnitAffectingCombat and UnitAffectingCombat("player")) then
+        healthBar:Hide()
+        manaBar:Hide()
+        container:Hide()
+        setUpdating(false)
+        return
+    end
+
     local now = GetTime()
     if testMode then
         renderTestPreview(now)

@@ -73,6 +73,8 @@ end
 local eventFrame = CreateFrame("Frame")
 eventFrame:RegisterEvent("ADDON_LOADED")
 eventFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
+eventFrame:RegisterEvent("PLAYER_REGEN_DISABLED")
+eventFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
 if eventFrame.RegisterUnitEvent then
     eventFrame:RegisterUnitEvent("UNIT_AURA", "player")
     eventFrame:RegisterUnitEvent("UNIT_HEALTH", "player")
@@ -96,8 +98,10 @@ eventFrame:SetScript("OnEvent", function(_, event, arg1, arg2)
             addon.Tracker:ScanAuras()
             addon.UI:Refresh()
         end
-    elseif event == "PLAYER_ENTERING_WORLD" then
+    elseif event == "PLAYER_ENTERING_WORLD" or event == "PLAYER_REGEN_ENABLED" then
         addon.Tracker:ScanAuras()
+        addon.UI:Refresh()
+    elseif event == "PLAYER_REGEN_DISABLED" then
         addon.UI:Refresh()
     elseif event == "UNIT_AURA" then
         if arg1 == "player" then

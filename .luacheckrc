@@ -26,6 +26,7 @@ read_globals = {
     "ShowUIPanel",
     "UIParent",
     "UnitAura",
+    "UnitAffectingCombat",
     "UnitHealth",
     "UnitHealthMax",
     "UnitHealthPercent",
