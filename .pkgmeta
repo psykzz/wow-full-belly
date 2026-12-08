@@ -7,5 +7,6 @@ ignore:
   - .gitignore
   - .luacheckrc
   - README.md
+  - logo.png
 
 license-output: LICENSE.txt

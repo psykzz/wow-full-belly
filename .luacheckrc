@@ -1,4 +1,5 @@
 std = "lua51"
+self = false
 
 read_globals = {
     "C_CurveUtil",

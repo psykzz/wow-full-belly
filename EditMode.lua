@@ -172,9 +172,11 @@ end
 
 local function storeFor(scope)
     if scope == "character" then
-        FullBellyCharacterDB = type(FullBellyCharacterDB) == "table" and FullBellyCharacterDB or { version = 1 }
-        FullBellyCharacterDB.layouts = type(FullBellyCharacterDB.layouts) == "table" and FullBellyCharacterDB.layouts or {}
-        return FullBellyCharacterDB.layouts
+    FullBellyCharacterDB = type(FullBellyCharacterDB) == "table" and FullBellyCharacterDB or { version = 1 }
+    if type(FullBellyCharacterDB.layouts) ~= "table" then
+        FullBellyCharacterDB.layouts = {}
+    end
+    return FullBellyCharacterDB.layouts
     end
     FullBellyDB = type(FullBellyDB) == "table" and FullBellyDB or { version = 1 }
     FullBellyDB.layouts = type(FullBellyDB.layouts) == "table" and FullBellyDB.layouts or {}

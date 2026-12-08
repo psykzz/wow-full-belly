@@ -351,8 +351,10 @@ function Tracker:ScanAuras(now)
     end
 
     local hasManaPool = (not manaMaxPublic and maxMana ~= nil) or (manaMaxPublic and maxMana > 0)
-    self:SetResourceActive(self.health, eating, healthCurPublic and curHealth or 0, foodRate, foodDuration, foodExp, now)
-    self:SetResourceActive(self.mana, drinking and hasManaPool, manaCurPublic and curMana or 0, drinkRate, drinkDuration, drinkExp, now)
+    local curH = healthCurPublic and curHealth or 0
+    local curM = manaCurPublic and curMana or 0
+    self:SetResourceActive(self.health, eating, curH, foodRate, foodDuration, foodExp, now)
+    self:SetResourceActive(self.mana, drinking and hasManaPool, curM, drinkRate, drinkDuration, drinkExp, now)
 
     return self.health.active, self.mana.active
 end
