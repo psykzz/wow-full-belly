@@ -56,10 +56,9 @@ local function parseNumber(text)
     return tonumber(cleaned)
 end
 
--- Extracts per-second regen rate from a buff tooltip line such as:
---   "Restores 4200 mana over 30 sec."
---   "Restores 4% of your health per second."
-local function parseTooltipInfo(aura, maxHealth, maxMana)
+-- Extracts eating/drinking classification (only when tooltip explicitly mentions
+-- seated/eating/drinking) and per-second regen rate from a buff tooltip.
+local function parseTooltipInfo(aura, maxHealth, maxMana, alreadyFood, alreadyDrink)
     if not aura or not aura.auraInstanceID then
         return false, false, nil, nil
     end
@@ -80,24 +79,20 @@ local function parseTooltipInfo(aura, maxHealth, maxMana)
         if isSafeString(text) then
             local lower = text:lower()
             local mentionsRestore = lower:find("restor", 1, true) ~= nil
-            local mentionsRegenCue = lower:find("seated", 1, true) ~= nil
+            local mentionsSeated = lower:find("seated", 1, true) ~= nil
                 or lower:find("eating", 1, true) ~= nil
                 or lower:find("drinking", 1, true) ~= nil
-                or lower:find("over ", 1, true) ~= nil
-                or lower:find("per sec", 1, true) ~= nil
-                or lower:find("every ", 1, true) ~= nil
 
-            if mentionsRestore and mentionsRegenCue then
-                local hasHealth = lower:find("health", 1, true) ~= nil
-                local hasMana = lower:find("mana", 1, true) ~= nil
-
-                if hasHealth then
+            if mentionsRestore and mentionsSeated then
+                if lower:find("health", 1, true) ~= nil then
                     isFood = true
                 end
-                if hasMana then
+                if lower:find("mana", 1, true) ~= nil then
                     isDrink = true
                 end
+            end
 
+            if mentionsRestore and (alreadyFood or alreadyDrink or isFood or isDrink) then
                 -- Pattern 1: "Restores X health/mana over Y sec"
                 local amountStr, secStr = lower:match("([%d,%.]+)%s+health.-over%s+([%d%.]+)%s*sec")
                 if amountStr and secStr then
@@ -217,7 +212,9 @@ local function classifyAura(aura, maxHealth, maxMana)
         end
     end
 
-    local tipFood, tipDrink, tipFoodRate, tipDrinkRate = parseTooltipInfo(aura, maxHealth, maxMana)
+    local tipFood, tipDrink, tipFoodRate, tipDrinkRate = parseTooltipInfo(
+        aura, maxHealth, maxMana, isFood, isDrink
+    )
     if tipFood then
         isFood = true
     end
